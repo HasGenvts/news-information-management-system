@@ -1,0 +1,641 @@
+------------------------------
+2021/06/12 04:32:01
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 04:32:01
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 04:32:01
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 04:32:01
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/12 04:32:01
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/12 04:32:13
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 04:32:13
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 04:32:13
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 04:32:13
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/12 04:32:13
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/12 04:32:16
+select role_name from user left join role on user.role_id = role.role_id where name = ''
+
+------------------------------
+
+------------------------------
+2021/06/12 04:32:21
+select * from user where name = 'admin'
+
+------------------------------
+
+------------------------------
+2021/06/12 04:32:21
+select role_name from user left join role on user.role_id = role.role_id where name = 'admin'
+
+------------------------------
+
+------------------------------
+2021/06/12 04:39:56
+select count(*) from comment
+
+------------------------------
+
+------------------------------
+2021/06/12 04:39:56
+select * from comment order by comment_id  desc limit 0,5
+
+------------------------------
+
+------------------------------
+2021/06/12 04:39:58
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/06/12 04:40:03
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/12 04:40:03
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/06/12 11:02:53
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:02:53
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:02:53
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:02:53
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/12 11:02:53
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/12 11:02:56
+select cat_name,cat_id,cat_num from cat limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:02:56
+select * from art where art_id = 56
+
+------------------------------
+
+------------------------------
+2021/06/12 11:02:56
+select title,content,author,pubtime,cat_name,comm,pic from art inner join cat on art.cat_id = cat.cat_id where art_id = 56
+
+------------------------------
+
+------------------------------
+2021/06/12 11:02:56
+select tag from tag where art_id = '56'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:02:56
+select nick,pubtime,content,email from comment where art_id = 56
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:07
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:07
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:07
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:07
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:07
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 4,4
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:18
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:18
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:18
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:18
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:18
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:28
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:28
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:28
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:28
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1 and title like '%总统%'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:29
+select role_name from user left join role on user.role_id = role.role_id where name = ''
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:34
+select * from user where name = 'admin'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:34
+select role_name from user left join role on user.role_id = role.role_id where name = 'admin'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:47
+select role_name from user left join role on user.role_id = role.role_id where name = 'admin'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:47
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:47
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:48
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:48
+select count(*) from comment
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:48
+select * from comment order by comment_id  desc limit 0,5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:49
+select count(*) from user
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:49
+select id,name,role_name,mail from user left join role on role.role_id = user.role_id where 1  order by id  limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:53
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:53
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:53
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:53
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/12 11:03:53
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/12 11:04:01
+select role_name from user left join role on user.role_id = role.role_id where name = 'admin'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:05:34
+select count(*) from user
+
+------------------------------
+
+------------------------------
+2021/06/12 11:05:34
+select id,name,role_name,mail from user left join role on role.role_id = user.role_id where 1  order by id  limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/12 11:05:53
+select * from user where name = 'admin2'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:05:57
+select * from user where name = 'admin2'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:06:01
+select * from user where name = 'admin2'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:06:11
+select * from user where name = 'admin2'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:06:11
+select role_name from user left join role on user.role_id = role.role_id where name = 'admin2'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:06:16
+select * from user where name = 'admin2'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:06:16
+select role_name from user left join role on user.role_id = role.role_id where name = 'admin2'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:06:22
+select count(*) from user
+
+------------------------------
+
+------------------------------
+2021/06/12 11:06:22
+select id,name,role_name,mail from user left join role on role.role_id = user.role_id where 1  order by id  limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/12 11:43:45
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:43:45
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:43:45
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:43:45
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/12 11:43:45
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/12 11:43:47
+select role_name from user left join role on user.role_id = role.role_id where name = ''
+
+------------------------------
+
+------------------------------
+2021/06/12 11:43:53
+select * from user where name = 'admin'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:43:53
+select role_name from user left join role on user.role_id = role.role_id where name = 'admin'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:43:55
+select count(*) from user
+
+------------------------------
+
+------------------------------
+2021/06/12 11:43:55
+select id,name,role_name,mail from user left join role on role.role_id = user.role_id where 1  order by id  limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/12 11:43:56
+select role_id,role_name from role
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:02
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:02
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:07
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:07
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:08
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:10
+select count(*) from comment
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:10
+select * from comment order by comment_id  desc limit 0,5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:11
+select count(*) from user
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:11
+select id,name,role_name,mail from user left join role on role.role_id = user.role_id where 1  order by id  limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:15
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:15
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:15
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:15
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:15
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:16
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:16
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:16
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:16
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:16
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:20
+select role_name from user left join role on user.role_id = role.role_id where name = 'admin'
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:22
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:22
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:27
+select cat_name,cat_id,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/12 11:44:27
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1 order by pubtime desc
+
+------------------------------
+

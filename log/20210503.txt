@@ -1,0 +1,3272 @@
+------------------------------
+2021/05/03 03:49:09
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 04:02:27
+select cat_name from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 04:03:06
+select cat_name from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 04:03:15
+select cat_name from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 04:13:28
+select cat_name from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 04:13:28
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 04:13:35
+select cat_name from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 04:13:35
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 04:13:49
+select cat_name from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 04:13:49
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 04:14:26
+select cat_name from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 04:14:26
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 04:16:27
+select cat_name from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 04:16:27
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 10:46:21
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 10:46:24
+select * from art where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 10:46:24
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 10:46:24
+select title,content,cat_id from art where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 10:46:31
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 10:46:32
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 10:46:32
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 10:46:32
+select title,content,cat_id from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 10:46:38
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 10:50:16
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 10:50:24
+select cat_name from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 10:50:24
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 10:51:11
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 10:51:11
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 10:52:46
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 10:52:46
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 10:55:45
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 10:55:45
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 10:57:35
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 10:57:35
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 10:57:52
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 10:57:52
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 10:58:12
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 10:58:12
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 10:58:19
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 10:58:19
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 10:59:10
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 10:59:10
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 10:59:22
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 10:59:22
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 11:01:05
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:01:05
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 11:03:23
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:03:44
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:03:44
+insert into art (title,cat_id,content,pubtime) values ('哲学','2','哲学','1620039824')
+
+------------------------------
+
+------------------------------
+2021/05/03 11:03:54
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:04:03
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:04:03
+insert into art (title,cat_id,content,pubtime) values ('科技','3','科技','1620039843')
+
+------------------------------
+
+------------------------------
+2021/05/03 11:04:06
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:04:06
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id
+
+------------------------------
+
+------------------------------
+2021/05/03 11:04:31
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:04:34
+select count(*) from cat where cat_id = 3
+
+------------------------------
+
+------------------------------
+2021/05/03 11:04:34
+select count(*) from art where cat_id = 3
+
+------------------------------
+
+------------------------------
+2021/05/03 11:14:09
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:14:38
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:14:38
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:14:48
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:14:48
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:15:19
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:15:19
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat_id = 1
+------------------------------
+
+------------------------------
+2021/05/03 11:16:05
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:16:05
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat_id = 2
+------------------------------
+
+------------------------------
+2021/05/03 11:16:07
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:16:07
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat_id = 1
+------------------------------
+
+------------------------------
+2021/05/03 11:16:11
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:16:11
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:16:12
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:16:12
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat_id = 1
+------------------------------
+
+------------------------------
+2021/05/03 11:17:00
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:17:00
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 11:17:00
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:17:00
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 11:17:03
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:17:03
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 2
+
+------------------------------
+
+------------------------------
+2021/05/03 11:17:04
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:17:04
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 3
+
+------------------------------
+
+------------------------------
+2021/05/03 11:17:05
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:17:05
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 11:17:57
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:17:57
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 11:18:02
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:18:02
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:18:04
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:18:04
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 11:18:05
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:18:05
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 2
+
+------------------------------
+
+------------------------------
+2021/05/03 11:18:05
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:18:05
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 3
+
+------------------------------
+
+------------------------------
+2021/05/03 11:18:40
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:18:40
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 3
+
+------------------------------
+
+------------------------------
+2021/05/03 11:18:41
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:18:41
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:19:47
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:19:47
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 11:19:55
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:19:55
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 2
+
+------------------------------
+
+------------------------------
+2021/05/03 11:19:57
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:19:57
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:06
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:06
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:13
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:13
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:17
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:17
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 2
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:18
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:18
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:19
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:19
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 3
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:20
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:20
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:23
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:23
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 3
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:25
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:20:25
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 11:25:21
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:25:21
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 11:25:23
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:25:23
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:25:32
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:25:32
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 9
+
+------------------------------
+
+------------------------------
+2021/05/03 11:28:10
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:28:10
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 9
+
+------------------------------
+
+------------------------------
+2021/05/03 11:28:11
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:28:11
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:28:13
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:28:13
+select title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:28:44
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:28:44
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:36:36
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:36:36
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:36:37
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 11:36:37
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:36:37
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:36:41
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 11:36:41
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:36:41
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:36:42
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 11:36:42
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:36:42
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:36:47
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 11:36:47
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:36:47
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:10
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:10
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:11
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:11
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:11
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:12
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:12
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:12
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:12
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:12
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:12
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:13
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:13
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:13
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:14
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:14
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:14
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:20
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:20
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:20
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:52
+select * from art where art_id = 
+------------------------------
+
+------------------------------
+2021/05/03 11:37:52
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:37:52
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:38:07
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 11:38:07
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:38:07
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:38:20
+select * from art where art_id = 100
+
+------------------------------
+
+------------------------------
+2021/05/03 11:38:20
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:38:20
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:38:33
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:38:33
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:38:36
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 11:40:19
+select * from art where art_id = 
+------------------------------
+
+------------------------------
+2021/05/03 11:40:19
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:40:19
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:40:35
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 11:41:17
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:41:17
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:41:18
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:41:18
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 11:41:19
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:41:19
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 11:41:20
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:41:20
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 2
+
+------------------------------
+
+------------------------------
+2021/05/03 11:50:51
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:50:51
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 2
+
+------------------------------
+
+------------------------------
+2021/05/03 11:50:52
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:50:52
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 11:50:52
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:50:52
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 11:51:01
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:51:01
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 11:51:03
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:51:03
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 3
+
+------------------------------
+
+------------------------------
+2021/05/03 11:51:04
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:51:04
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 2
+
+------------------------------
+
+------------------------------
+2021/05/03 11:51:07
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:51:07
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 11:51:07
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 11:51:07
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:00:22
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:00:22
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:00:22
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:00:22
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:01:22
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:01:22
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:01:28
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:01:28
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:04
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:04
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:06
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:06
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:06
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:06
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:07
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:07
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:07
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:07
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:21
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:21
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:23
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:23
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 3
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:24
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:24
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 2
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:24
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:24
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:25
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:25
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:25
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:25
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:26
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:02:26
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:05:53
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:05:53
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:05:54
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:05:54
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:05:54
+select title,content,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:06:25
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:06:25
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:06:25
+select title,content,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:06:28
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:06:28
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:06:28
+select title,content,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:14:39
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:14:43
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:14:59
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:15:06
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:15:06
+insert into art (title,cat_id,content,author,pubtime) values ('123','1','阿斯顿','admin','1620044106')
+
+------------------------------
+
+------------------------------
+2021/05/03 12:19:08
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:19:08
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:19:10
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:19:10
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:19:10
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:19:36
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:19:36
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:19:36
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:20:05
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:20:05
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:20:06
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:20:06
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:20:06
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:22:30
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:22:30
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:22:30
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:05
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:05
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:05
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:11
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:11
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:13
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:13
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 3
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:14
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:14
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 2
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:15
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:15
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:15
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:15
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:18
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:18
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:21
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:21
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:21
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:24
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:23:24
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 12:24:59
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:24:59
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:24:59
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:25:02
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:25:02
+select * from art where art_id = 96
+
+------------------------------
+
+------------------------------
+2021/05/03 12:25:02
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 96
+
+------------------------------
+
+------------------------------
+2021/05/03 12:25:02
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:25:02
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:25:36
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:25:36
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:25:36
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:25:39
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:25:39
+select * from art where art_id = asdasd
+------------------------------
+
+------------------------------
+2021/05/03 12:25:39
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = asdasd
+------------------------------
+
+------------------------------
+2021/05/03 12:25:39
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:25:39
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:28:10
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:28:10
+select art.art_id,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:28:59
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:28:59
+select art.art_id,author,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:36:30
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:36:30
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:36:30
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:36:34
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:36:34
+select art.art_id,author,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:41:23
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:41:23
+select art.art_id,author,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:41:24
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:41:24
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:41:24
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 12:41:26
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:41:26
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:41:26
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:41:49
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:41:49
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:41:49
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:42:20
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:42:20
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:42:20
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:42:27
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:42:27
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:42:27
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:42:33
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:42:33
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:42:33
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:42:50
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:42:50
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:42:50
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:43:09
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:43:09
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:43:09
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:43:13
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:43:13
+select * from art where art_id = 
+------------------------------
+
+------------------------------
+2021/05/03 12:43:13
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 
+------------------------------
+
+------------------------------
+2021/05/03 12:43:13
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:43:13
+select art.art_id,author,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 12:44:51
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:44:51
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:44:51
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:45:16
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:45:16
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:45:16
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:45:26
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:45:26
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:45:26
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:46:41
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:46:41
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:46:41
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:46:43
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:46:43
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:46:43
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:47:23
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 12:47:23
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 12:47:23
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:10:11
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:10:11
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:10:11
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:10:18
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:10:18
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:10:18
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:10:18
+insert into comment (nick,email,content,pubtime) values ('zhangsan','zhangsahn','zhangsan','1620047418')
+
+------------------------------
+
+------------------------------
+2021/05/03 13:11:07
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:11:07
+select art.art_id,author,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 13:11:08
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:11:08
+select art.art_id,author,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 13:11:11
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:11:11
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:11:11
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:11:17
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:11:17
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:11:17
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:11:17
+insert into comment (nick,email,content,pubtime,art_id) values ('123','123','123','1620047477','5')
+
+------------------------------
+
+------------------------------
+2021/05/03 13:23:15
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:23:15
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:23:15
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:23:15
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:23:18
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:23:18
+select art.art_id,author,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 13:23:19
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:23:19
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:23:19
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:23:19
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:23:58
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:23:58
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:23:58
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:23:58
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:14
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:14
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:14
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:14
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:25
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:25
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:25
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:25
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:31
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:31
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:31
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:31
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:49
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:49
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:49
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:49
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:49
+insert into comment (nick,email,content,pubtime,art_id) values ('zhangsan','12322223323@qq.com','nice try','1620048289','5')
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:49
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:49
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:49
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:49
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:50
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:50
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:50
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:50
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:55
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:55
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:55
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:24:55
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:25:17
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:25:17
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:25:17
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:25:17
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:25:34
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:25:34
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:25:34
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:25:34
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:28:31
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:28:31
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:28:31
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:28:31
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:28:34
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:28:34
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:28:34
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:28:34
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:28:35
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:28:35
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:28:35
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:28:35
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:32:13
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:32:13
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:32:13
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:32:13
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:32:41
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:32:41
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:32:41
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:32:41
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:34:23
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:34:23
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:34:23
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:34:23
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:38:17
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:38:17
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:38:17
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:38:17
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:00
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:00
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:00
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:00
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:05
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:05
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:05
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:05
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:27
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:27
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:27
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:27
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:52
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:52
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:52
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:39:52
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:41:49
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:41:49
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:41:49
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:41:49
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:41:51
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:41:51
+select art.art_id,author,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 13:41:53
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:41:53
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 13:41:53
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 13:41:53
+select nick,pubtime,content from comment where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:12
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:12
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:12
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:12
+select nick,pubtime,content from comment where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:12
+insert into comment (nick,email,content,pubtime,art_id) values ('zhangsan','12322223323@qq.com','这边没评论我来做个测试','1620049332','4')
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:12
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:12
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:12
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:12
+select nick,pubtime,content from comment where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:15
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:15
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:15
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:15
+select nick,pubtime,content from comment where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:23
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:23
+select art.art_id,author,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:24
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:24
+select * from art where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:24
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:24
+select nick,pubtime,content from comment where art_id = 5
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:29
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:29
+select * from art where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:29
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 13:42:29
+select nick,pubtime,content from comment where art_id = 4
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:40
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:40
+select art.art_id,author,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:42
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:42
+select art.art_id,author,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1  and cat.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:43
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:43
+select * from art where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:43
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:43
+select nick,pubtime,content from comment where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:52
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:52
+select * from art where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:52
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:52
+select nick,pubtime,content from comment where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:52
+insert into comment (nick,email,content,pubtime,art_id) values ('zhangsan','zhangsahn','留言测试','1620050872','6')
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:52
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:52
+select * from art where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:52
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:52
+select nick,pubtime,content from comment where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:56
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:56
+select * from art where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:56
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:56
+select nick,pubtime,content from comment where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:57
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:57
+select * from art where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:57
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:07:57
+select nick,pubtime,content from comment where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:08:06
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 14:08:06
+select * from art where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:08:06
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:08:06
+select nick,pubtime,content from comment where art_id = 6
+
+------------------------------
+
+------------------------------
+2021/05/03 14:08:08
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 14:08:08
+select art.art_id,author,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 14:08:10
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 14:08:10
+select art.art_id,author,title,content,pubtime,comm,cat_name from art inner join cat on art.cat_id = cat.cat_id where 1 
+
+------------------------------
+
+------------------------------
+2021/05/03 14:08:13
+select cat_name,cat_id from cat
+
+------------------------------
+
+------------------------------
+2021/05/03 14:08:13
+select * from art where art_id = 12
+
+------------------------------
+
+------------------------------
+2021/05/03 14:08:13
+select title,content,author,pubtime,cat_name,comm from art inner join cat on art.cat_id = cat.cat_id where art_id = 12
+
+------------------------------
+
+------------------------------
+2021/05/03 14:08:13
+select nick,pubtime,content from comment where art_id = 12
+
+------------------------------
+

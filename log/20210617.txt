@@ -1,0 +1,171 @@
+------------------------------
+2021/06/17 12:39:22
+select role_name from user left join role on user.role_id = role.role_id where name = ''
+
+------------------------------
+
+------------------------------
+2021/06/17 12:39:25
+select * from user where name = 'admin'
+
+------------------------------
+
+------------------------------
+2021/06/17 12:39:25
+select role_name from user left join role on user.role_id = role.role_id where name = 'admin'
+
+------------------------------
+
+------------------------------
+2021/06/17 12:39:27
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/17 12:39:27
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1 order by pubtime desc
+
+------------------------------
+
+------------------------------
+2021/06/17 12:39:27
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/17 12:39:27
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1 order by pubtime desc
+
+------------------------------
+
+------------------------------
+2021/06/17 12:39:28
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/17 12:39:28
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1  and art.cat_id = 1order by pubtime desc
+------------------------------
+
+------------------------------
+2021/06/17 12:39:32
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/17 12:39:32
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1  and art.cat_id = 2order by pubtime desc
+------------------------------
+
+------------------------------
+2021/06/17 12:39:32
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/17 12:39:32
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1  and art.cat_id = 1order by pubtime desc
+------------------------------
+
+------------------------------
+2021/06/17 12:40:23
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:23
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1  and art.cat_id = 1 order by pubtime desc
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:24
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:24
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1  and art.cat_id = 2 order by pubtime desc
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:25
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:25
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1  and art.cat_id = 1 order by pubtime desc
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:26
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:26
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1  and art.cat_id = 3 order by pubtime desc
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:27
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:27
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1  and art.cat_id = 27 order by pubtime desc
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:28
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:28
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1  and art.cat_id = 1 order by pubtime desc
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:28
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:28
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1  and art.cat_id = 2 order by pubtime desc
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:29
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/17 12:40:29
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1  and art.cat_id = 1 order by pubtime desc
+
+------------------------------
+

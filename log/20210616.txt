@@ -1,0 +1,613 @@
+------------------------------
+2021/06/16 10:35:23
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 10:35:23
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 10:35:23
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 10:35:23
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/16 10:35:23
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/16 11:04:14
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 11:04:14
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 11:04:14
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 11:04:14
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/16 11:04:14
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/16 11:08:15
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 11:08:15
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 11:08:15
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 11:08:15
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1 and title like '%总统%'
+
+------------------------------
+
+------------------------------
+2021/06/16 12:03:13
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:03:13
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:03:13
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:03:13
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/16 12:03:13
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:22
+select cat_name,cat_id,cat_num from cat limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:22
+select * from art where art_id = 59
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:22
+select title,content,author,pubtime,cat_name,comm,pic from art inner join cat on art.cat_id = cat.cat_id where art_id = 59
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:22
+select tag from tag where art_id = '59'
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:22
+select nick,pubtime,content,email from comment where art_id = 59
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:27
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:27
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:27
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:27
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:27
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:29
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:29
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:29
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:29
+select count(*) from art where 1  and art.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:29
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  and art.cat_id = 1 order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:30
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:30
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:30
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:30
+select count(*) from art where 1  and art.cat_id = 2
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:30
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  and art.cat_id = 2 order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:31
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:31
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:31
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:31
+select count(*) from art where 1  and art.cat_id = 3
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:31
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  and art.cat_id = 3 order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:32
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:32
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:32
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:32
+select count(*) from art where 1  and art.cat_id = 1
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:32
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  and art.cat_id = 1 order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:35
+select cat_name,cat_id,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/16 12:06:35
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by pubtime desc
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:15
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:15
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:15
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:15
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:15
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:23
+select cat_name,cat_id,cat_num from cat limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:23
+select * from art where art_id = 59
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:23
+select title,content,author,pubtime,cat_name,comm,pic from art inner join cat on art.cat_id = cat.cat_id where art_id = 59
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:23
+select tag from tag where art_id = '59'
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:23
+select nick,pubtime,content,email from comment where art_id = 59
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:34
+select cat_name,cat_id,cat_num from cat limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:34
+select * from art where art_id = 59
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:34
+select title,content,author,pubtime,cat_name,comm,pic from art inner join cat on art.cat_id = cat.cat_id where art_id = 59
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:34
+select tag from tag where art_id = '59'
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:34
+select nick,pubtime,content,email from comment where art_id = 59
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:34
+insert into comment (nick,email,content,pubtime,art_id,ip) values ('zhangsan','','你好','1623845254','59','2130706433')
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:34
+update art set comm = comm + 1 where art_id = 59
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:34
+select cat_name,cat_id,cat_num from cat limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:34
+select * from art where art_id = 59
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:34
+select title,content,author,pubtime,cat_name,comm,pic from art inner join cat on art.cat_id = cat.cat_id where art_id = 59
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:34
+select tag from tag where art_id = '59'
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:34
+select nick,pubtime,content,email from comment where art_id = 59
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:59
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:59
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:59
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:59
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/16 12:07:59
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+
+------------------------------
+2021/06/16 12:08:08
+select role_name from user left join role on user.role_id = role.role_id where name = ''
+
+------------------------------
+
+------------------------------
+2021/06/16 12:08:13
+select * from user where name = 'admin'
+
+------------------------------
+
+------------------------------
+2021/06/16 12:08:13
+select role_name from user left join role on user.role_id = role.role_id where name = 'admin'
+
+------------------------------
+
+------------------------------
+2021/06/16 12:10:11
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/16 12:10:11
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1 order by pubtime desc
+
+------------------------------
+
+------------------------------
+2021/06/16 12:10:14
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/06/16 12:10:34
+select * from cat
+
+------------------------------
+
+------------------------------
+2021/06/16 12:10:34
+insert into art (title,pic,thumb,cat_id,content,author,pubtime,arttag) values ('测试','/upload/2021/06/16/lGPbVU.jpg','/upload/2021/06/16/kFsxnS.png','2','测试','测试','1623845434','测试')
+
+------------------------------
+
+------------------------------
+2021/06/16 12:10:34
+insert into tag (art_id,tag) values  (60,' 测试')
+
+------------------------------
+
+------------------------------
+2021/06/16 12:10:34
+update cat set cat_num = cat_num + 1 where cat_id = 2
+
+------------------------------
+
+------------------------------
+2021/06/16 12:10:35
+select cat_id,cat_name,cat_num from cat
+
+------------------------------
+
+------------------------------
+2021/06/16 12:10:35
+select art_id,pubtime,title,comm,cat_name from art left join cat on art.cat_id = cat.cat_id where 1 order by pubtime desc
+
+------------------------------
+
+------------------------------
+2021/06/16 12:10:38
+select cat_name,cat_id,cat_num from cat limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:10:38
+select * from art where art_id = 60
+
+------------------------------
+
+------------------------------
+2021/06/16 12:10:38
+select title,content,author,pubtime,cat_name,comm,pic from art inner join cat on art.cat_id = cat.cat_id where art_id = 60
+
+------------------------------
+
+------------------------------
+2021/06/16 12:10:38
+select tag from tag where art_id = '60'
+
+------------------------------
+
+------------------------------
+2021/06/16 12:10:38
+select nick,pubtime,content,email from comment where art_id = 60
+
+------------------------------
+
+------------------------------
+2021/06/16 12:33:52
+select cat_num,cat_name,cat_id from cat order by cat_id limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:33:52
+select title,art_id from art order by comm desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:33:52
+select content from comment order by comment_id desc limit 5
+
+------------------------------
+
+------------------------------
+2021/06/16 12:33:52
+select count(*) from art where 1 
+
+------------------------------
+
+------------------------------
+2021/06/16 12:33:52
+select art.art_id,author,title,content,pubtime,comm,cat_name,thumb from art inner join cat on 
+art.cat_id = cat.cat_id where 1  order by art_id desc limit 0,4
+
+------------------------------
+

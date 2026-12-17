@@ -102,7 +102,9 @@ class SecurityTest extends TestCase
 
         $editor->update(['is_active' => false]);
 
-        $this->actingAs($editor->fresh())->get('/admin')->assertForbidden();
+        // 现在停用会把会话直接踢回登录页，比 403 更符合“已经被下线”的语义
+        $this->actingAs($editor->fresh())->get('/admin')->assertRedirect('/login');
+        $this->assertGuest();
     }
 
     public function test_unknown_article_slug_returns_404(): void

@@ -17,6 +17,7 @@ class CommentRequest extends FormRequest
             'nickname' => ['required', 'string', 'max:40'],
             'email' => ['nullable', 'email', 'max:120'],
             'content' => ['required', 'string', 'min:2', 'max:500'],
+            'parent_id' => ['nullable', 'integer'],
         ];
     }
 

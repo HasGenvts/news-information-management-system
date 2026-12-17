@@ -14,7 +14,10 @@ class User extends Authenticatable
     public const ROLE_ADMIN = 'admin';
     public const ROLE_EDITOR = 'editor';
 
-    protected $fillable = ['name', 'email', 'password', 'role_id', 'is_active'];
+    protected $fillable = [
+        'name', 'email', 'password', 'role_id', 'is_active',
+        'last_login_at', 'last_login_ip', 'force_logout_at',
+    ];
 
     protected $hidden = ['password', 'remember_token'];
 
@@ -23,6 +26,8 @@ class User extends Authenticatable
         return [
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'last_login_at' => 'datetime',
+            'force_logout_at' => 'datetime',
         ];
     }
 
@@ -34,6 +39,11 @@ class User extends Authenticatable
     public function articles()
     {
         return $this->hasMany(Article::class);
+    }
+
+    public function hasPermission(string $key): bool
+    {
+        return (bool) $this->role?->hasPermission($key);
     }
 
     public function isAdmin(): bool

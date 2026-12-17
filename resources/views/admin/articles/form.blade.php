@@ -143,6 +143,13 @@
                             <label for="published_at">发布时间（留空用当前时间）</label>
                             <input class="input" id="published_at" type="datetime-local" name="published_at"
                                    value="{{ old('published_at', $article->published_at?->format('Y-m-d\TH:i')) }}">
+                            <div class="quick-times" data-target="published_at">
+                                <button class="chip" type="button" data-offset="0">立即发布</button>
+                                <button class="chip" type="button" data-offset="60">1 小时后</button>
+                                <button class="chip" type="button" data-offset="tomorrow9">明早 9:00</button>
+                                <button class="chip" type="button" data-offset="10080">7 天后</button>
+                            </div>
+                            <p class="hint">选未来时间 + 状态“已发布”，前台到点才可见，后台显示“定时”。</p>
                         </div>
 
                         <label class="switch-row" for="is_pinned">
@@ -174,6 +181,17 @@
                             <div>更新：{{ $article->updated_at->format('Y-m-d H:i') }}</div>
                             <div>阅读：{{ number_format($article->views) }}</div>
                             <div>评论：{{ $article->comments()->count() }} 条</div>
+                            <div style="margin-top:8px">
+                                草稿预览：
+                                @if($article->previewUrl())
+                                    <a href="{{ $article->previewUrl() }}" target="_blank" rel="noopener">打开预览链接</a>
+                                @else
+                                    <form method="POST" action="{{ route('admin.articles.preview-token', $article) }}">
+                                        @csrf
+                                        <button class="btn btn-sm" type="submit">生成预览链接</button>
+                                    </form>
+                                @endif
+                            </div>
                         </div>
                     </section>
                 @endif
@@ -390,6 +408,38 @@
                     alert('正文至少需要 10 个字。');
                     quill.focus();
                 }
+            });
+        })();
+
+        // ---------- 发布时间快捷选择 ----------
+        (function () {
+            var input = document.getElementById('published_at');
+            var box = document.querySelector('.quick-times');
+            if (!input || !box) return;
+
+            function pad(n) { return String(n).length < 2 ? '0' + n : String(n); }
+
+            function fmt(d) {
+                return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
+                    + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+            }
+
+            box.addEventListener('click', function (e) {
+                var btn = e.target.closest('button[data-offset]');
+                if (!btn) return;
+
+                var value = btn.dataset.offset;
+                var d = new Date();
+
+                if (value === 'tomorrow9') {
+                    d.setDate(d.getDate() + 1);
+                    d.setHours(9, 0, 0, 0);
+                } else {
+                    d.setMinutes(d.getMinutes() + Number(value));
+                }
+
+                input.value = fmt(d);
+                input.dispatchEvent(new Event('change'));
             });
         })();
     </script>

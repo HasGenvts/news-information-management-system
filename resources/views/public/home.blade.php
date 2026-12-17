@@ -2,11 +2,18 @@
 
 @section('title', $category?->name ?? ($keyword !== '' ? '搜索：'.$keyword : '首页').' · 新闻信息管理系统')
 
+@push('head')
+    @if($articles->hasMorePages())
+        <link rel="prefetch" href="{{ $articles->nextPageUrl() }}">
+    @endif
+@endpush
+
 @section('content')
     @if($keyword !== '')
-        <div class="alert alert-info">
-            搜索「{{ $keyword }}」共找到 {{ $articles->total() }} 篇文章。
-            <a href="{{ route('home') }}" style="margin-left:8px;text-decoration:underline">清除搜索</a>
+        <div class="search-banner">
+            <span>搜索 <strong>「{{ $keyword }}」</strong></span>
+            <span>共 {{ $articles->total() }} 篇</span>
+            <a href="{{ route('home') }}" class="chip">清除搜索</a>
         </div>
     @elseif($category)
         <div class="section-head">
@@ -35,18 +42,47 @@
         </article>
     @endif
 
+    @if(($isHome ?? false) && $collections->isNotEmpty())
+        <section class="collection-strip">
+            <div class="section-head" style="margin-bottom:10px">
+                <h2>专题合集</h2>
+                <span class="more">按主题连续阅读</span>
+            </div>
+            <div class="collection-row">
+                @foreach($collections as $item)
+                    <a class="collection-card" href="{{ route('collections.show', $item->slug) }}">
+                        <strong>{{ $item->name }}</strong>
+                        <span>{{ \Illuminate\Support\Str::limit($item->description ?: '进入专题查看完整系列', 46) }}</span>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     <div class="layout">
         <div>
             <div class="section-head">
-                <h2>{{ $keyword !== '' ? '搜索结果' : ($category ? $category->name.' · 全部文章' : '最新文章') }}</h2>
+                <h2>{{ $keyword !== '' ? '搜索结果' : ($category ? '全部文章' : '最新文章') }}</h2>
                 <span class="more">第 {{ $articles->currentPage() }} / {{ max(1, $articles->lastPage()) }} 页</span>
             </div>
 
             @if($gridArticles->isEmpty() && ! $featured)
-                <div class="card empty">
-                    没有找到匹配的文章。
+                <div class="card empty-search">
                     @if($keyword !== '')
-                        <div style="margin-top:8px"><a class="btn btn-sm" href="{{ route('home') }}">回到首页</a></div>
+                        <h3>没有找到「{{ $keyword }}」相关的文章</h3>
+                        <p>换个关键词，或者从热门标签里挑一个看看。</p>
+                        @if($tags->isNotEmpty())
+                            <div class="tag-cloud" style="margin-bottom:14px">
+                                @foreach($tags->take(8) as $tag)
+                                    <a href="{{ route('tags.show', $tag->slug) }}">#{{ $tag->name }}</a>
+                                @endforeach
+                            </div>
+                        @endif
+                        <a class="btn btn-sm" href="{{ route('home') }}">回到首页</a>
+                    @else
+                        <h3>这个栏目还没有文章</h3>
+                        <p>编辑还在写，先去别处逛逛。</p>
+                        <a class="btn btn-sm" href="{{ route('home') }}">回到首页</a>
                     @endif
                 </div>
             @else
@@ -57,15 +93,15 @@
                                 @if($article->cover_url)
                                     <img src="{{ $article->cover_thumb_url }}" alt="{{ $article->title }}" loading="lazy">
                                 @else
-                                    <span class="noimg">NO IMAGE</span>
+                                    <span class="noimg tone-{{ $article->id % 5 }}"><em>{{ $article->category->name }}</em></span>
                                 @endif
                             </a>
                             <div class="article-body">
                                 <h3 class="article-title">
                                     @if($article->is_pinned)<span class="pin-chip">置顶</span>@endif
-                                    <a href="{{ route('articles.show', $article->slug) }}">{{ $article->title }}</a>
+                                    <a href="{{ route('articles.show', $article->slug) }}">{!! \App\Support\Highlighter::mark($article->title, $keyword ?? '') !!}</a>
                                 </h3>
-                                <p class="article-excerpt">{{ $article->excerpt_text }}</p>
+                                <p class="article-excerpt">{!! \App\Support\Highlighter::mark($article->excerpt_text, $keyword ?? '') !!}</p>
                                 <div class="article-meta">
                                     <a class="cat" href="{{ route('categories.show', $article->category->slug) }}">{{ $article->category->name }}</a>
                                     <span>{{ $article->author }}</span>
@@ -83,41 +119,6 @@
             <div class="pagination-wrap">{{ $articles->links() }}</div>
         </div>
 
-        <aside class="sidebar">
-            <section class="side-card">
-                <h3>热门文章 <span>按阅读量</span></h3>
-                <ol class="rank-list">
-                    @foreach($popular as $item)
-                        <li><a href="{{ route('articles.show', $item->slug) }}">{{ $item->title }}</a></li>
-                    @endforeach
-                </ol>
-            </section>
-
-            <section class="side-card">
-                <h3>最新评论 <span>已审核</span></h3>
-                <ul class="comment-mini">
-                    @forelse($latestComments as $comment)
-                        <li>
-                            <div class="who">
-                                <span>{{ $comment->nickname }}</span>
-                                <span>{{ $comment->created_at->diffForHumans() }}</span>
-                            </div>
-                            <a href="{{ route('articles.show', $comment->article->slug) }}">{{ \Illuminate\Support\Str::limit($comment->content, 42) }}</a>
-                        </li>
-                    @empty
-                        <li style="color:#667085">还没有通过审核的评论。</li>
-                    @endforelse
-                </ul>
-            </section>
-
-            <section class="side-card">
-                <h3>标签云</h3>
-                <div class="tag-cloud">
-                    @foreach($tags as $tag)
-                        <a href="{{ route('search', ['q' => $tag->name]) }}">#{{ $tag->name }}</a>
-                    @endforeach
-                </div>
-            </section>
-        </aside>
+        @include('public.partials.sidebar')
     </div>
 @endsection

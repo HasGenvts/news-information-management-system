@@ -52,8 +52,9 @@ class PublicSiteTest extends TestCase
         $this->get('/article/views-demo')->assertOk();
         $this->assertSame(11, $article->fresh()->views);
 
+        // 同一访客重复刷新不再计数（24 小时内只算一次，防刷量）
         $this->get('/article/views-demo');
-        $this->assertSame(12, $article->fresh()->views);
+        $this->assertSame(11, $article->fresh()->views);
     }
 
     public function test_article_content_is_sanitized_before_output(): void
@@ -68,7 +69,8 @@ class PublicSiteTest extends TestCase
         // 富文本被保留
         $response->assertSee('<p>普通正文</p>', false);
         // 脚本标签、事件属性、javascript: 协议一律不出现
-        $response->assertDontSee('<script', false);
+        // 注：布局自带合法的内联 <script>（主题/联想），因此只断言注入载荷本身被清除
+        $response->assertDontSee('alert(1)', false);
         $response->assertDontSee('onerror', false);
         $response->assertDontSee('javascript:', false);
     }
@@ -81,7 +83,7 @@ class PublicSiteTest extends TestCase
             'nickname' => '路人甲',
             'email' => 'reader@example.com',
             'content' => '这条评论需要审核',
-        ])->assertRedirect(route('articles.show', $article->slug));
+        ])->assertRedirect(route('articles.show', $article->slug).'#comments');
 
         $comment = Comment::firstOrFail();
         $this->assertFalse($comment->is_approved);
@@ -143,11 +145,75 @@ class PublicSiteTest extends TestCase
     {
         $this->article(['title' => '随便一篇文章']);
 
-        $this->get('/search?q=完全不存在的内容')->assertOk()->assertSee('没有找到匹配的文章');
+        $this->get('/search?q=完全不存在的内容')
+            ->assertOk()
+            ->assertSee('没有找到')
+            ->assertSee('回到首页');
     }
 
     public function test_about_page_is_reachable(): void
     {
         $this->get('/about')->assertOk()->assertSee('关于这个系统');
+    }
+
+    public function test_about_page_does_not_leak_demo_credentials(): void
+    {
+        $this->get('/about')
+            ->assertOk()
+            ->assertDontSee('admin@news.test')
+            ->assertDontSee('admin123');
+    }
+
+    public function test_category_page_hides_collection_strip_and_duplicate_title(): void
+    {
+        $category = $this->category();
+        $this->article(['title' => '栏目下的文章', 'category_id' => $category->id]);
+
+        $response = $this->get('/category/'.$category->slug)->assertOk();
+
+        // 列表页不再复用首页的专题条
+        $response->assertDontSee('专题合集');
+        // 栏目名只出现在标题区一次，列表小标题改为「全部文章」
+        $response->assertSee('全部文章');
+        $response->assertViewHas('isHome', false);
+    }
+
+    public function test_article_without_subheadings_hides_toc_column(): void
+    {
+        $article = $this->article(['slug' => 'flat-article', 'content' => '只有一段正文，没有任何小标题。']);
+
+        $response = $this->get('/article/'.$article->slug)
+            ->assertOk()
+            ->assertSee('no-toc');
+
+        $this->assertMatchesRegularExpression('/aria-label="文章目录"\s+hidden/', $response->getContent());
+    }
+
+    public function test_article_page_exposes_seo_metadata(): void
+    {
+        $article = $this->article(['slug' => 'seo-demo', 'title' => '结构化数据示例']);
+
+        $this->get('/article/'.$article->slug)
+            ->assertOk()
+            ->assertSee('rel="canonical"', false)
+            ->assertSee('og:type', false)
+            ->assertSee('NewsArticle', false);
+    }
+
+    public function test_error_page_keeps_site_navigation(): void
+    {
+        $this->get('/article/不存在的文章')
+            ->assertNotFound()
+            ->assertSee('回到首页')
+            ->assertSee('关于');
+    }
+
+    public function test_search_highlights_keyword(): void
+    {
+        $this->article(['title' => '大模型进入应用深水区']);
+
+        $this->get('/search?q=大模型')
+            ->assertOk()
+            ->assertSee('<mark class="hit">大模型</mark>', false);
     }
 }

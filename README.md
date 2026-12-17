@@ -161,3 +161,14 @@ P2 功能补齐
 - P1 列表与搜索：分类页与搜索页不再复用首页「专题合集」条；分类页标题只出现一次，列表小标题改为「全部文章」；搜索页命中关键词高亮（先转义再包 `<mark>`，防 XSS）；无结果给空态卡片 + 热门标签 + 回首页；相关阅读补到 3 条并统一日期格式；侧栏抽成 `public/partials/sidebar.blade.php`，各页统一为「相关阅读 / 热门文章 / 最新评论 / 标签云或栏目导航」。
 - P2 体验与 SEO：手机端导航改汉堡菜单（后台入口收起进菜单）；头条大图窄屏压到 16:10 且限制高度；文章加 A−/A+/分享工具条（字号记在 localStorage）；订阅成功提示就近显示在表单下方；列表图片淡入、分页 `prefetch`；补 canonical、og:*、twitter:card 与 NewsArticle JSON-LD。
 - 测试：新增分类页无专题条、分类标题不重复、无小标题隐藏目录、SEO 标签、错误页导航、搜索高亮、关于页不泄露账号等用例。
+
+## 2026-12-18 · Vite 构建管线（refactor/vite-pipeline）
+
+把前端从「手写静态文件 + `?v=filemtime` 破缓存」换成 Laravel Vite 8 + Tailwind 4。
+
+- 样式：`public/css/news.css`（1555 行）拆进 `resources/css/`，按 tokens / layout / admin / responsive / extras 五层，`app.css` 里的导入顺序就是原来的文件顺序，级联不变；Tailwind 只启用 theme 与 utilities 层，不开 preflight，避免 reset 打乱既有排版
+- 脚本：前台 230 行内联脚本抽成 `resources/js/public.js`，后台 `public/js/admin.js` 迁到 `resources/js/admin.js`，`searchUrl`/`flash` 改由 `window.__ADMIN__` 注入；页面 HTML 少了 10KB 内联代码，脚本可被浏览器单独缓存
+- 视图：前台、后台、登录、密码设置、错误页统一改用 `@vite([...])`，去掉手写版本号；主题初始化仍保留了一小段内联脚本，避免首屏闪白
+- 修复：后台布局里重复出现的一份 ⌘K 弹层与 toast 容器（重复 id 导致命令面板定位到空节点）
+- 构建：`npm ci && npm run build` → `public/build`（带内容 hash）；本地开发 `npm run dev`（5173，HMR），与 `php artisan serve` 并行
+- 结果：CSS 50.1 KB / gzip 11.0 KB（原 52.1 KB / 11.8 KB），测试 119 passed / 380 assertions

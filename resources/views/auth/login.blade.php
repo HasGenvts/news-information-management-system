@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>后台登录 · 新闻信息管理系统</title>
-    <link rel="stylesheet" href="{{ asset('css/news.css') }}?v={{ filemtime(public_path('css/news.css')) }}">
+    @vite(['resources/css/app.css'])
 </head>
 <body>
 <div class="login-wrap">

@@ -39,6 +39,7 @@
                 <th>栏目</th>
                 <th>作者</th>
                 <th>状态</th>
+                <th style="width:84px">置顶</th>
                 <th>阅读</th>
                 <th>发布时间</th>
                 <th style="width:150px">操作</th>
@@ -49,6 +50,7 @@
                 <tr>
                     <td style="color:var(--muted)">{{ $article->id }}</td>
                     <td class="title-cell">
+                        @if($article->is_pinned)<span class="pin-chip">置顶</span>@endif
                         <a href="{{ route('articles.show', $article->slug) }}" target="_blank" rel="noopener">{{ $article->title }}</a>
                     </td>
                     <td>{{ $article->category->name }}</td>
@@ -59,6 +61,16 @@
                         @else
                             <span class="badge badge-draft">草稿</span>
                         @endif
+                    </td>
+                    <td>
+                        <form method="POST" action="{{ route('admin.articles.pin', $article) }}">
+                            @csrf
+                            @method('PATCH')
+                            <button class="pin-toggle {{ $article->is_pinned ? 'on' : '' }}" type="submit"
+                                    title="{{ $article->is_pinned ? '点击取消置顶' : '点击置顶到首页' }}">
+                                {{ $article->is_pinned ? '已置顶' : '置顶' }}
+                            </button>
+                        </form>
                     </td>
                     <td style="color:var(--muted)">{{ number_format($article->views) }}</td>
                     <td style="color:var(--muted)">{{ $article->published_at?->format('Y-m-d H:i') ?? '—' }}</td>
@@ -77,7 +89,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="8" class="empty">没有符合条件的文章。</td></tr>
+                <tr><td colspan="9" class="empty">没有符合条件的文章。</td></tr>
             @endforelse
             </tbody>
         </table>

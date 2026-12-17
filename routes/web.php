@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\CommentController as AdminCommentController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\MediaController as AdminMediaController;
 use App\Http\Controllers\Admin\RoleController as AdminRoleController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AuthController;
@@ -36,6 +37,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin,editor']
     Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('articles', AdminArticleController::class)->except(['show']);
+    Route::patch('articles/{article}/pin', [AdminArticleController::class, 'togglePin'])->name('articles.pin');
+
+    // 图片上传（封面 + 正文内嵌图共用）
+    Route::post('media', [AdminMediaController::class, 'store'])->name('media.store');
 
     Route::get('comments', [AdminCommentController::class, 'index'])->name('comments.index');
     Route::patch('comments/{comment}/approve', [AdminCommentController::class, 'approve'])->name('comments.approve');

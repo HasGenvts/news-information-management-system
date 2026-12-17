@@ -56,17 +56,21 @@ class PublicSiteTest extends TestCase
         $this->assertSame(12, $article->fresh()->views);
     }
 
-    public function test_article_content_is_escaped_not_rendered_as_html(): void
+    public function test_article_content_is_sanitized_before_output(): void
     {
         $this->article([
             'slug' => 'xss-demo',
-            'content' => '<script>alert(1)</script>普通正文',
+            'content' => '<p>普通正文</p><script>alert(1)</script><img src="javascript:alert(2)" onerror="alert(3)">',
         ]);
 
         $response = $this->get('/article/xss-demo');
         $response->assertOk();
-        $response->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false);
-        $response->assertDontSee('<script>alert(1)</script>', false);
+        // 富文本被保留
+        $response->assertSee('<p>普通正文</p>', false);
+        // 脚本标签、事件属性、javascript: 协议一律不出现
+        $response->assertDontSee('<script', false);
+        $response->assertDontSee('onerror', false);
+        $response->assertDontSee('javascript:', false);
     }
 
     public function test_comment_requires_approval_before_display(): void

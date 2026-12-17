@@ -28,12 +28,13 @@ class ArticleModelTest extends TestCase
         $this->assertSame('hello-world-2', Article::makeSlug('Hello World'));
     }
 
-    public function test_slug_falls_back_to_article_when_title_has_no_ascii(): void
+    public function test_slug_falls_back_to_readable_token_when_title_has_no_ascii(): void
     {
         $slug = Article::makeSlug('中文标题');
 
         $this->assertNotSame('', $slug);
-        $this->assertStringStartsWith('article', $slug);
+        $this->assertStringStartsWith('news-', $slug);
+        $this->assertNotSame('article', $slug);
     }
 
     public function test_excerpt_falls_back_to_content(): void

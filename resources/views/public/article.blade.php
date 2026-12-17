@@ -13,6 +13,9 @@
                            style="color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:999px;font-size:12px">
                             {{ $article->category->name }}
                         </a>
+                        @if($article->is_pinned)
+                            <span class="pin-chip">置顶</span>
+                        @endif
                         @if(! $article->isPublished())
                             <span class="badge badge-draft">草稿预览</span>
                         @endif
@@ -29,14 +32,15 @@
                     </div>
                 </header>
 
-                @if($article->cover_image)
+                @if($article->cover_url)
                     <figure class="article-cover">
-                        <img src="{{ asset($article->cover_image) }}" alt="{{ $article->title }}">
+                        <img src="{{ $article->cover_url }}" alt="{{ $article->title }}">
                     </figure>
                 @endif
 
-                <div class="article-content">
-                    {!! nl2br(e($article->content)) !!}
+                {{-- 正文已由 HtmlSanitizer 白名单清洗，这里可以直接输出 --}}
+                <div class="article-content rich">
+                    {!! $article->rendered_content !!}
                 </div>
 
                 @if($article->tags->isNotEmpty())

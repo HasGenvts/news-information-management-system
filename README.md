@@ -76,3 +76,30 @@ php artisan test
 ```
 
 覆盖：登录与会话、停用账号、角色越权、文章与栏目增删改、评论审核流程、SQL 注入与 XSS 防护、LIKE 通配符逃逸、批量赋值防护、图片上传（含 polyglot 脚本剥离）、富文本清洗白名单、置顶排序与一键切换。
+
+## 更新记录
+
+按时间倒序，每次合并进 master 的改动都记在这里。
+
+### 2026-12-18 · 富文本编辑器 / 图片上传 / 文章置顶（PR !2，合并提交 `82e1844`）
+
+- 正文编辑器从纯 `textarea` 换成 Quill 2.0.3，静态文件放 `public/vendor/quill`，不依赖 CDN，断网可用
+- 新增 `app/Support/ImageStore.php`：`getimagesize` 验真实类型 → ImageMagick 重编码 webp（摆正、去 EXIF）→ 生成 1600px 大图 + 480px 缩略图
+- 新增 `app/Support/HtmlSanitizer.php`：富文本白名单清洗，入库前与输出前各过一遍
+- 新增 `POST /admin/media` 上传接口，封面与正文插图共用，文件落 `storage/app/public/articles/年/月/`
+- 新增 `is_pinned` / `pinned_at` 迁移与 `pinnedFirst()` 排序，首页头条与列表置顶优先，后台列表支持一键置顶/取消
+- 正文输出改为 `rendered_content`：富文本走清洗，纯文本保留换行
+- 中文标题 slug 兜底由固定 `article` 改为 `news-日期-随机串`
+- 测试 62 → 80 个用例、177 → 239 条断言；新增图片上传、清洗器、置顶共 18 个用例
+
+### 2026-12-13 · 过程式 PHP 迁移到 Laravel 13（PR !1，合并提交 `4f64062`）
+
+- 原 `index.php` / `art.php` / `admin.php` / `login.php` 等扁平脚本整体重写为 Laravel 13 + Eloquent，路由 35 条
+- 数据层：8 个迁移、6 个模型（Role/User/Category/Article/Tag/Comment）、Seeder 灌 2 账号 / 5 栏目 / 12 文章 / 25 标签 / 6 评论
+- 安全：全部查询参数绑定、bcrypt 密码、CSRF、Blade 转义、`EnsureRole` 中间件、评论先审后发 + `throttle:8,1`
+- 页面：前台首页/栏目/搜索/详情/关于，后台概览/文章/评论/栏目/账号/角色六个模块，手写 CSS 无构建步骤
+- 测试：从 0 到 62 个用例 / 177 条断言
+
+## 分支约定
+
+主分支只有 `master`，功能分支合并在合并后即删除，不长期保留。

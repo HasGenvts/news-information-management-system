@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', '后台') · 新闻信息管理系统</title>
     <link rel="stylesheet" href="{{ asset('css/news.css') }}?v={{ filemtime(public_path('css/news.css')) }}">
+    @stack('head')
 </head>
 <body>
 @php($user = auth()->user())
@@ -95,5 +96,6 @@
         return false;
     };
 </script>
+@stack('scripts')
 </body>
 </html>

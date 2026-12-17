@@ -17,9 +17,12 @@
 
     @if($featured)
         <article class="hero">
-            <div class="hero-cover" @if($featured->cover_image) style="background-image:url('{{ asset($featured->cover_image) }}')" @endif></div>
+            <div class="hero-cover" @if($featured->cover_url) style="background-image:url('{{ $featured->cover_url }}')" @endif></div>
             <div class="hero-body">
-                <span class="hero-kicker"><span class="dot"></span>头条 · {{ $featured->category->name }}</span>
+                <span class="hero-kicker">
+                    <span class="dot"></span>头条 · {{ $featured->category->name }}
+                    @if($featured->is_pinned)<span class="pin-chip">置顶</span>@endif
+                </span>
                 <h1><a href="{{ route('articles.show', $featured->slug) }}" style="color:inherit">{{ $featured->title }}</a></h1>
                 <p>{{ $featured->excerpt_text }}</p>
                 <div class="hero-meta">
@@ -51,14 +54,15 @@
                     @foreach($gridArticles as $article)
                         <article class="article-item">
                             <a class="article-thumb" href="{{ route('articles.show', $article->slug) }}" aria-hidden="true" tabindex="-1">
-                                @if($article->cover_image)
-                                    <img src="{{ asset($article->cover_image) }}" alt="{{ $article->title }}" loading="lazy">
+                                @if($article->cover_url)
+                                    <img src="{{ $article->cover_thumb_url }}" alt="{{ $article->title }}" loading="lazy">
                                 @else
                                     <span class="noimg">NO IMAGE</span>
                                 @endif
                             </a>
                             <div class="article-body">
                                 <h3 class="article-title">
+                                    @if($article->is_pinned)<span class="pin-chip">置顶</span>@endif
                                     <a href="{{ route('articles.show', $article->slug) }}">{{ $article->title }}</a>
                                 </h3>
                                 <p class="article-excerpt">{{ $article->excerpt_text }}</p>

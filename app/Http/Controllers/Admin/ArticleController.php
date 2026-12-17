@@ -7,6 +7,8 @@ use App\Http\Requests\ArticleRequest;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\Tag;
+use App\Support\HtmlSanitizer;
+use App\Support\ImageStore;
 use App\Support\LikeSearch;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -26,6 +28,8 @@ class ArticleController extends Controller
             ->when($keyword !== '', fn ($query) => LikeSearch::apply($query, ['title'], $keyword))
             ->when(in_array($status, ['published', 'draft'], true), fn ($query) => $query->where('status', $status))
             ->when($categoryId, fn ($query) => $query->where('category_id', (int) $categoryId))
+            ->orderByDesc('is_pinned')
+            ->orderByDesc('pinned_at')
             ->latest('updated_at')
             ->paginate(10)
             ->withQueryString();
@@ -59,9 +63,7 @@ class ArticleController extends Controller
 
         return redirect()->route('admin.articles.index')
             ->with('status', '文章《'.$article->title.'》已保存。');
-    }
-
-    public function edit(Article $article): View
+    }    public function edit(Article $article): View
     {
         return view('admin.articles.form', [
             'article' => $article->load('tags'),
@@ -71,7 +73,9 @@ class ArticleController extends Controller
 
     public function update(ArticleRequest $request, Article $article): RedirectResponse
     {
-        $article->fill($this->payload($request));
+        $oldCover = $article->cover_image;
+
+        $article->fill($this->payload($request, $article));
 
         if ($article->isDirty('title')) {
             $article->slug = Article::makeSlug($article->title, $article->id);
@@ -81,8 +85,27 @@ class ArticleController extends Controller
         $this->syncTags($article, $request);
         $this->syncCoverFromHtml($article);
 
+        // 换了封面就把旧图删掉，避免 storage 里堆孤儿文件
+        if ($oldCover !== $article->cover_image) {
+            ImageStore::delete($oldCover);
+        }
+
         return redirect()->route('admin.articles.index')
             ->with('status', '文章《'.$article->title.'》已更新。');
+    }
+
+    /** 列表页一键置顶 / 取消置顶。 */
+    public function togglePin(Article $article): RedirectResponse
+    {
+        if ($article->is_pinned) {
+            $article->unpin();
+            $message = '已取消置顶';
+        } else {
+            $article->pin();
+            $message = '已置顶，前台首页会优先展示';
+        }
+
+        return back()->with('status', '文章《'.$article->title.'》'.$message.'。');
     }
 
     public function destroy(Article $article): RedirectResponse
@@ -93,30 +116,45 @@ class ArticleController extends Controller
         }
 
         $title = $article->title;
+        $cover = $article->cover_image;
         $article->delete();
+        ImageStore::delete($cover);
 
         return redirect()->route('admin.articles.index')
             ->with('status', '文章《'.$title.'》已删除。');
     }
 
-    private function payload(ArticleRequest $request): array
+    private function payload(ArticleRequest $request, ?Article $article = null): array
     {
+        $raw = (string) $request->validated('content');
+
         $data = [
             'title' => $request->validated('title'),
             'category_id' => $request->validated('category_id'),
             'author' => $request->validated('author'),
             'excerpt' => $request->validated('excerpt'),
-            'content' => $request->validated('content'),
+            // 富文本入库前先过一遍白名单，脏标签不会进数据库
+            'content' => HtmlSanitizer::looksLikeHtml($raw) ? HtmlSanitizer::clean($raw) : $raw,
             'cover_image' => $request->validated('cover_image'),
             'status' => $request->validated('status'),
         ];
 
+        if ($request->hasFile('cover_file')) {
+            $data['cover_image'] = ImageStore::store($request->file('cover_file'))['path'];
+        }
+
         $data['excerpt'] = filled($data['excerpt'])
             ? $data['excerpt']
-            : mb_substr(trim(strip_tags($data['content'])), 0, 90);
+            : mb_substr(HtmlSanitizer::toText($raw), 0, 90);
+
         $data['published_at'] = $request->filled('published_at')
             ? $request->date('published_at')
             : now();
+
+        $data['is_pinned'] = $request->boolean('is_pinned');
+        $data['pinned_at'] = $data['is_pinned']
+            ? ($article?->pinned_at ?? now())
+            : null;
 
         return $data;
     }

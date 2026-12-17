@@ -27,11 +27,11 @@ class HomeController extends Controller
                 $keyword
             ));
 
-        $articles = (clone $base)->latest('published_at')->paginate(6)->withQueryString();
+        $articles = (clone $base)->pinnedFirst()->paginate(6)->withQueryString();
 
-        // 只有在首页无筛选时，才把最新一篇提升为头条，避免筛选结果错位。
+        // 只有在首页无筛选时，才把最靠前的一篇提升为头条（置顶优先），避免筛选结果错位。
         $featured = ($category === null && $keyword === '' && $articles->currentPage() === 1)
-            ? (clone $base)->latest('published_at')->first()
+            ? (clone $base)->pinnedFirst()->first()
             : null;
 
         $gridArticles = $featured

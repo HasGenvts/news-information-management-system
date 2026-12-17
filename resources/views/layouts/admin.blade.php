@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', '后台') · 新闻信息管理系统</title>
-    <link rel="stylesheet" href="{{ asset('css/news.css') }}?v={{ filemtime(public_path('css/news.css')) }}">
+    @vite(['resources/css/app.css', 'resources/js/admin.js'])
     @stack('head')
 </head>
 <body>
@@ -121,20 +121,12 @@
     <div class="cmd-results" id="cmd-results"></div>
 </dialog>
 
-
-<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
-
-<dialog class="cmd-dialog" id="cmd-dialog">
-    <form method="dialog" class="cmd-head">
-        <input type="search" id="cmd-input" placeholder="搜索文章标题、账号邮箱、标签名…" autocomplete="off">
-        <button type="submit" class="cmd-close" aria-label="关闭">Esc</button>
-    </form>
-    <div class="cmd-results" id="cmd-results"></div>
-</dialog>
-
-<script src="{{ asset('js/admin.js') }}?v={{ filemtime(public_path('js/admin.js')) }}"
-        data-search-url="{{ route('admin.search') }}"
-        data-flash="{{ session('status') }}"></script>
+<script>
+    window.__ADMIN__ = {
+        searchUrl: @json(route('admin.search')),
+        flash: @json(session('status')),
+    };
+</script>
 @stack('scripts')
 
 </body>

@@ -37,9 +37,9 @@
     };
 
     document.addEventListener('DOMContentLoaded', function () {
-        var script = document.currentScript || document.querySelector('script[data-search-url]');
-        var searchUrl = script ? script.dataset.searchUrl : '/admin/search';
-        var flash = script ? script.dataset.flash : '';
+        var cfg = window.__ADMIN__ || {};
+        var searchUrl = cfg.searchUrl || '/admin/search';
+        var flash = cfg.flash || '';
 
         if (flash) window.toast(flash, 'ok');
 

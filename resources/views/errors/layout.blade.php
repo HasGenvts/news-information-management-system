@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>@yield('title', '出错了') · {{ $siteName }}</title>
-    <link rel="stylesheet" href="{{ asset('css/news.css') }}">
+    @vite(['resources/css/app.css'])
 </head>
 <body style="display:flex;flex-direction:column;min-height:100vh">
 <header class="site-header">

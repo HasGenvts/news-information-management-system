@@ -1,9 +1,23 @@
-@import 'tailwindcss';
+/* Tailwind 只取主题与工具类层，preflight 不开：正文样式是手写的，reset 会让既有页面回归 */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* 样式分层：导入顺序 = 原来的文件顺序，级联依赖这个顺序，别随意调整 */
+@import './tokens.css';
+@import './layout.css';
+@import './admin.css';
+@import './responsive.css';
+@import './extras.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../../resources/views/**/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+        ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+}
+
+@layer components {
+    /* 以后新增可复用的 tailwind 组件类写在这里 */
 }

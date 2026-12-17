@@ -13,30 +13,28 @@
 
             <h2 style="font-size:17px;margin-top:26px">技术栈</h2>
             <ul style="display:grid;gap:8px;color:var(--ink-soft);font-size:14px">
-                <li>· Laravel {{ Illuminate\Foundation\Application::VERSION }} + Eloquent ORM，所有查询走参数绑定</li>
-                <li>· Blade 模板默认对输出做 HTML 转义，正文只允许换行不允许标签</li>
-                <li>· 密码使用 bcrypt 哈希，不再保存 md5 + 盐</li>
-                <li>· 角色分超级管理员与栏目编辑，越权访问直接 403</li>
-                <li>· 评论先审后发，附带频率限制与 CSRF 校验</li>
-                <li>· PHPUnit 覆盖认证、权限、增删改查与注入/XSS 防护</li>
+                <li>· Laravel {{ Illuminate\Foundation\Application::VERSION }} + Eloquent ORM，查询全部走参数绑定</li>
+                <li>· Blade 默认转义输出，富文本先按白名单清洗再入库、再输出</li>
+                <li>· 密码使用 bcrypt 哈希，不保存明文或可逆摘要</li>
+                <li>· 后台按 17 个权限点分权（文章、评论、账号、审计等），越权请求直接拦截</li>
+                <li>· 账号安全：一次性设密链接（24 小时签名）、强制下线、停用即踢线</li>
+                <li>· 评论先审后发，命中敏感词转人工队列，附频率限制与 CSRF 校验</li>
+                <li>· 关键操作写入审计日志，后台可按动作与关键词检索</li>
+                <li>· PHPUnit 覆盖认证、权限、增删改查与注入 / XSS 防护</li>
             </ul>
 
-            <h2 style="font-size:17px;margin-top:26px">演示账号</h2>
-            <p style="color:var(--ink-soft);font-size:14px;line-height:1.9">
-                超级管理员：<strong>admin@news.test</strong> / admin123<br>
-                栏目编辑：<strong>editor@news.test</strong> / editor123
+            <h2 style="font-size:17px;margin-top:26px">数据说明</h2>
+            <ul style="display:grid;gap:8px;color:var(--ink-soft);font-size:14px">
+                <li>· 本站文章、栏目与评论均为演示数据，人物与报道为虚构，不可作为新闻引用</li>
+                <li>· 评论经审核后才会公开；订阅邮箱只用于新文章通知，不对外展示</li>
+                <li>· 后台账号由管理员在后台创建，本页不展示任何账号或密码</li>
+            </ul>
+
+            <p style="margin-top:24px">
+                <a class="btn btn-sm" href="{{ route('home') }}">回首页看看</a>
             </p>
         </div>
 
-        <aside class="sidebar">
-            <section class="side-card">
-                <h3>热门文章</h3>
-                <ol class="rank-list">
-                    @foreach($popular as $item)
-                        <li><a href="{{ route('articles.show', $item->slug) }}">{{ $item->title }}</a></li>
-                    @endforeach
-                </ol>
-            </section>
-        </aside>
+        @include('public.partials.sidebar')
     </div>
 @endsection

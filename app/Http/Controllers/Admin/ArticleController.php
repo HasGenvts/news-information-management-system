@@ -116,12 +116,117 @@ class ArticleController extends Controller
         }
 
         $title = $article->title;
-        $cover = $article->cover_image;
+        // 软删除：只打标记，封面文件保留，回收站里可以一键恢复。
+        // 评论跟着一起软删，避免文章恢复后冒出一堆过期讨论。
+        $article->comments()->delete();
         $article->delete();
-        ImageStore::delete($cover);
 
         return redirect()->route('admin.articles.index')
-            ->with('status', '文章《'.$title.'》已删除。');
+            ->with('status', '文章《'.$title.'》已移入回收站，可在回收站恢复。');
+    }
+
+    /** 批量：发布 / 转草稿 / 置顶 / 取消置顶 / 改栏目 / 移入回收站。 */
+    public function bulk(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'ids' => ['required', 'array'],
+            'ids.*' => ['integer'],
+            'action' => ['required', 'string', 'in:publish,draft,pin,unpin,category,trash'],
+            'category_id' => ['nullable', 'integer', 'exists:categories,id'],
+        ], [
+            'ids.required' => '请先勾选要操作的文章。',
+            'action.required' => '请选择批量操作。',
+        ]);
+
+        $articles = Article::whereIn('id', $data['ids'])->get();
+        $count = $articles->count();
+
+        if ($count === 0) {
+            return back()->withErrors(['ids' => '没有找到要操作的文章。']);
+        }
+
+        $message = match ($data['action']) {
+            'publish' => $this->bulkPublish($articles),
+            'draft' => $this->bulkDraft($articles),
+            'pin' => $this->bulkPin($articles),
+            'unpin' => $this->bulkUnpin($articles),
+            'category' => $this->bulkCategory($articles, (int) ($data['category_id'] ?? 0)),
+            'trash' => $this->bulkTrash($articles),
+        };
+
+        return back()->with('status', $message);
+    }
+
+    /** 生成/重置草稿预览链接，返回给列表页展示。 */
+    public function previewToken(Article $article): RedirectResponse
+    {
+        $token = $article->resetPreviewToken();
+
+        return back()->with('status', '预览链接已生成：'.url('/preview/'.$token));
+    }
+
+    private function bulkPublish($articles): string
+    {
+        foreach ($articles as $article) {
+            $article->status = Article::STATUS_PUBLISHED;
+            $article->published_at ??= now();
+            $article->save();
+        }
+
+        return '已发布 '.$articles->count().' 篇文章。';
+    }
+
+    private function bulkDraft($articles): string
+    {
+        foreach ($articles as $article) {
+            $article->status = Article::STATUS_DRAFT;
+            $article->save();
+        }
+
+        return '已将 '.$articles->count().' 篇文章转为草稿。';
+    }
+
+    private function bulkPin($articles): string
+    {
+        foreach ($articles as $article) {
+            $article->pin();
+        }
+
+        return '已置顶 '.$articles->count().' 篇文章。';
+    }
+
+    private function bulkUnpin($articles): string
+    {
+        foreach ($articles as $article) {
+            $article->unpin();
+        }
+
+        return '已取消置顶 '.$articles->count().' 篇文章。';
+    }
+
+    private function bulkCategory($articles, int $categoryId): string
+    {
+        if ($categoryId <= 0) {
+            return '请选择目标栏目后再执行。';
+        }
+
+        Article::whereIn('id', $articles->pluck('id'))->update(['category_id' => $categoryId]);
+
+        return '已把 '.$articles->count().' 篇文章移到新栏目。';
+    }
+
+    private function bulkTrash($articles): string
+    {
+        if (! Auth::user()->isAdmin()) {
+            abort(403, '只有超级管理员可以删除文章。');
+        }
+
+        Article::whereIn('id', $articles->pluck('id'))->get()->each(function (Article $article) {
+            $article->comments()->delete();
+            $article->delete();
+        });
+
+        return '已把 '.$articles->count().' 篇文章移入回收站。';
     }
 
     private function payload(ArticleRequest $request, ?Article $article = null): array

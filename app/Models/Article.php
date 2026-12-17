@@ -10,12 +10,14 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Article extends Model
 {
     use HasFactory;
+    use SoftDeletes;
 
     public const STATUS_PUBLISHED = 'published';
     public const STATUS_DRAFT = 'draft';
@@ -23,7 +25,7 @@ class Article extends Model
     protected $fillable = [
         'title', 'slug', 'excerpt', 'content', 'cover_image',
         'author', 'category_id', 'user_id', 'status', 'published_at',
-        'is_pinned', 'pinned_at',
+        'is_pinned', 'pinned_at', 'preview_token',
     ];
 
     protected function casts(): array
@@ -59,6 +61,46 @@ class Article extends Model
     public function approvedComments(): HasMany
     {
         return $this->hasMany(Comment::class)->where('is_approved', true);
+    }
+
+    public function collections(): BelongsToMany
+    {
+        return $this->belongsToMany(Collection::class)->withPivot('sort')->withTimestamps();
+    }
+
+    public function dailyViews(): HasMany
+    {
+        return $this->hasMany(ArticleDailyView::class);
+    }
+
+    /** 已发布但发布时间还没到：后台显示“定时”，前台不可见。 */
+    public function isScheduled(): bool
+    {
+        return $this->status === self::STATUS_PUBLISHED
+            && $this->published_at !== null
+            && $this->published_at->isFuture();
+    }
+
+    /** 草稿分享链接用的 token，按需生成，可随时重置。 */
+    public function ensurePreviewToken(): string
+    {
+        if (! filled($this->preview_token)) {
+            $this->forceFill(['preview_token' => Str::random(48)])->save();
+        }
+
+        return $this->preview_token;
+    }
+
+    public function resetPreviewToken(): string
+    {
+        $this->forceFill(['preview_token' => Str::random(48)])->save();
+
+        return $this->preview_token;
+    }
+
+    public function previewUrl(): ?string
+    {
+        return filled($this->preview_token) ? route('articles.preview', $this->preview_token) : null;
     }
 
     /** 前台只展示已发布且发布时间不晚于当前的文章。 */

@@ -114,7 +114,7 @@ class AdminArticleTest extends TestCase
     public function test_admin_can_delete_article_and_comments_are_removed(): void
     {
         $article = $this->article();
-        $article->comments()->create([
+        $comment = $article->comments()->create([
             'nickname' => '路人',
             'content' => '一条评论',
             'is_approved' => true,
@@ -124,8 +124,9 @@ class AdminArticleTest extends TestCase
             ->delete(route('admin.articles.destroy', $article))
             ->assertRedirect(route('admin.articles.index'));
 
-        $this->assertDatabaseMissing('articles', ['id' => $article->id]);
-        $this->assertDatabaseCount('comments', 0);
+        $this->assertSoftDeleted('articles', ['id' => $article->id]);
+        // 评论跟随文章一起软删，前台不可见，但回收站恢复时还能找回来
+        $this->assertSoftDeleted('comments', ['id' => $comment->id]);
     }
 
     public function test_article_list_supports_status_filter(): void

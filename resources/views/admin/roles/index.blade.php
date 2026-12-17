@@ -5,97 +5,166 @@
 @section('heading', '角色权限')
 
 @section('content')
-    <section class="panel">
-        <div class="panel-head">
-            <h2>角色列表</h2>
-            <span style="font-size:12.5px;color:var(--muted)">内置角色（admin / editor）不可删除，有账号占用时也不能删</span>
-        </div>
-        <table class="table">
-            <thead>
-            <tr>
-                <th style="width:52px">ID</th>
-                <th>角色名称</th>
-                <th>标识</th>
-                <th>说明</th>
-                <th>账号数</th>
-                <th style="width:120px">操作</th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach($roles as $role)
-                <tr>
-                    <td style="color:var(--muted)">{{ $role->id }}</td>
-                    <td>{{ $role->name }}</td>
-                    <td style="font-size:12.5px;color:var(--muted)">{{ $role->slug }}</td>
-                    <td style="color:var(--ink-soft);font-size:13px">{{ $role->description ?: '—' }}</td>
-                    <td>{{ $role->users_count }}</td>
-                    <td>
-                        @if(! in_array($role->slug, ['admin', 'editor'], true) && $role->users_count === 0)
-                            <form method="POST" action="{{ route('admin.roles.destroy', $role) }}"
-                                  onsubmit="return armConfirm(this.querySelector('button'))">
-                                @csrf
-                                @method('DELETE')
-                                <button class="btn btn-sm btn-danger" type="submit">删除</button>
-                            </form>
-                        @else
-                            <span style="color:var(--muted);font-size:12.5px">受保护</span>
-                        @endif
-                    </td>
-                </tr>
-            @endforeach
-            </tbody>
-        </table>
-    </section>
-
-    <div class="split">
+    <div class="split split-roles">
         <section class="panel">
-            <div class="panel-head"><h2>权限说明</h2></div>
-            <div class="panel-body" style="font-size:13.5px;line-height:2;color:var(--ink-soft)">
-                <p><strong>超级管理员（admin）</strong>：文章、评论、栏目、账号、角色的全部操作，包括删除文章与账号。</p>
-                <p><strong>栏目编辑（editor）</strong>：发布与编辑文章、审核评论；不能进入栏目/账号/角色管理，也不能删除文章。</p>
-                <p style="margin:0;color:var(--muted);font-size:13px">权限判断集中在 EnsureRole 中间件与控制器动作里，不依赖前端隐藏按钮。</p>
+            <div class="panel-head">
+                <div>
+                    <h2>角色列表</h2>
+                    <p class="panel-sub">内置角色不能删除；选中一个角色，右侧勾选它能做什么。</p>
+                </div>
+                <button class="btn btn-primary" type="button" data-dialog-open="role-create">+ 新建角色</button>
+            </div>
+
+            <div class="table-scroll">
+                <table class="table table-sticky">
+                    <thead>
+                    <tr>
+                        <th>角色</th>
+                        <th style="width:80px">账号</th>
+                        <th style="width:86px">权限</th>
+                        <th style="width:110px"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($roles as $role)
+                        <tr class="{{ $editing && $editing->id === $role->id ? 'is-selected' : '' }}">
+                            <td>
+                                <span class="cell-strong">{{ $role->name }}</span>
+                                @if($role->isBuiltIn())<span class="badge badge-draft">内置</span>@endif
+                                <div class="cell-sub">{{ $role->description ?: '暂无说明' }}</div>
+                            </td>
+                            <td class="cell-muted">{{ $role->users_count }}</td>
+                            <td class="cell-muted">{{ $role->permissions_count }}</td>
+                            <td>
+                                <div class="row-actions">
+                                    <a class="btn btn-sm" href="{{ route('admin.roles.index', ['role' => $role->id]) }}">配置</a>
+                                    @unless($role->isBuiltIn())
+                                        <form method="POST" action="{{ route('admin.roles.destroy', $role) }}"
+                                              onsubmit="return armConfirm(this.querySelector('button'))">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="btn btn-sm btn-danger" type="submit" data-arm-label="确认删除">删除</button>
+                                        </form>
+                                    @endunless
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
             </div>
         </section>
 
         <section class="panel">
-            <div class="panel-head"><h2>修改角色信息</h2></div>
-            <div class="panel-body" style="display:grid;gap:16px">
-                @foreach($roles as $role)
-                    <form method="POST" action="{{ route('admin.roles.update', $role) }}" style="display:grid;gap:8px;padding-bottom:14px;border-bottom:1px dashed var(--line)">
+            @if($editing)
+                <div class="panel-head">
+                    <div>
+                        <h2>{{ $editing->name }}</h2>
+                        <p class="panel-sub">{{ $editing->users_count }} 个账号正在使用这个角色。</p>
+                    </div>
+                </div>
+
+                @if($editing->slug === 'admin')
+                    <div class="panel-body">
+                        <p class="note">超级管理员固定拥有全部权限，不能减少，避免把自己锁在门外。</p>
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('admin.roles.permissions', $editing) }}">
+                    @csrf
+                    @method('PUT')
+
+                    <div class="matrix">
+                        @foreach($groups as $group => $items)
+                            <div class="matrix-group">
+                                <div class="matrix-head">
+                                    <h3>{{ $group }}</h3>
+                                    <button type="button" class="link-btn" data-toggle-group>全选 / 清空</button>
+                                </div>
+                                <div class="matrix-items">
+                                    @foreach($items as $permission)
+                                        <label class="matrix-item">
+                                            <input type="checkbox" name="permissions[]" value="{{ $permission->id }}"
+                                                   @checked($editing->slug === 'admin' || $editing->permissions->contains($permission->id))
+                                                   @disabled($editing->slug === 'admin')>
+                                            <span>
+                                                <b>{{ $permission->label }}</b>
+                                                <em>{{ $permission->key }}</em>
+                                            </span>
+                                        </label>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <div class="panel-body row-between">
+                        <span class="cell-sub">勾选即生效，保存后对方刷新页面就能看到变化。</span>
+                        <button class="btn btn-primary" type="submit">保存权限</button>
+                    </div>
+                </form>
+
+                <div class="panel-body">
+                    <form method="POST" action="{{ route('admin.roles.update', $editing) }}" class="form-inline-end">
                         @csrf
                         @method('PUT')
-                        <div style="font-size:12px;color:var(--muted)">{{ $role->slug }}</div>
-                        <input class="input" name="name" value="{{ $role->name }}" maxlength="50" required aria-label="角色名称">
-                        <input class="input" name="description" value="{{ $role->description }}" maxlength="255" placeholder="角色说明" aria-label="角色说明">
-                        <button class="btn btn-sm" type="submit">保存</button>
+                        <label class="field">
+                            <span>角色名称</span>
+                            <input class="input" name="name" value="{{ $editing->name }}" maxlength="30" required>
+                        </label>
+                        <label class="field">
+                            <span>说明</span>
+                            <input class="input" name="description" value="{{ $editing->description }}" maxlength="120">
+                        </label>
+                        <button class="btn" type="submit">更新资料</button>
                     </form>
-                @endforeach
-            </div>
+                </div>
+            @endif
         </section>
     </div>
 
-    <section class="panel">
-        <div class="panel-head"><h2>新增角色</h2></div>
-        <div class="panel-body">
-            <form method="POST" action="{{ route('admin.roles.store') }}">
-                @csrf
-                <div class="form-row">
-                    <div class="field">
-                        <label for="role-name">角色名称</label>
-                        <input class="input" id="role-name" name="name" value="{{ old('name') }}" maxlength="50" required>
-                    </div>
-                    <div class="field">
-                        <label for="role-slug">角色标识（英文）</label>
-                        <input class="input" id="role-slug" name="slug" value="{{ old('slug') }}" maxlength="50" placeholder="reviewer" required>
-                    </div>
-                </div>
-                <div class="field">
-                    <label for="role-desc">说明</label>
-                    <input class="input" id="role-desc" name="description" value="{{ old('description') }}" maxlength="255">
-                </div>
-                <button class="btn btn-primary" type="submit">创建角色</button>
-                <p class="hint" style="margin-top:10px">注意：目前只有 admin 与 editor 两种标识拥有后台入口，新建角色主要用于预留分组。</p>
-            </form>
-        </div>
-    </section>
+    <dialog class="drawer" id="role-create">
+        <form method="POST" action="{{ route('admin.roles.store') }}" class="drawer-form">
+            @csrf
+            <header class="drawer-head">
+                <h2>新建角色</h2>
+                <button type="button" class="icon-btn" data-dialog-close aria-label="关闭">×</button>
+            </header>
+
+            <div class="drawer-body">
+                <fieldset class="form-section">
+                    <legend>基本信息</legend>
+                    <label class="field">
+                        <span>角色名称 <i>*</i></span>
+                        <input class="input" name="name" maxlength="30" required placeholder="例如：审稿编辑">
+                    </label>
+                    <label class="field">
+                        <span>标识（slug） <i>*</i></span>
+                        <input class="input" name="slug" maxlength="30" required placeholder="reviewer，仅小写字母与下划线">
+                    </label>
+                    <label class="field">
+                        <span>说明</span>
+                        <input class="input" name="description" maxlength="120" placeholder="一句话说明这个角色负责什么">
+                    </label>
+                </fieldset>
+            </div>
+
+            <footer class="drawer-foot">
+                <button type="button" class="btn" data-dialog-close>取消</button>
+                <button type="submit" class="btn btn-primary">创建角色</button>
+            </footer>
+        </form>
+    </dialog>
 @endsection
+
+@push('scripts')
+    <script>
+        document.querySelectorAll('[data-toggle-group]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var boxes = btn.closest('.matrix-group').querySelectorAll('input[type=checkbox]:not(:disabled)');
+                var allOn = Array.prototype.every.call(boxes, function (b) { return b.checked; });
+                boxes.forEach(function (b) { b.checked = !allOn; });
+            });
+        });
+    </script>
+@endpush

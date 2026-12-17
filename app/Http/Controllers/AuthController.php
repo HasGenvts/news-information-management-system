@@ -46,6 +46,13 @@ class AuthController extends Controller
         }
 
         $request->session()->regenerate();
+        $request->session()->put('login_at', now()->timestamp);
+
+        $user = $request->user();
+        $user->forceFill([
+            'last_login_at' => now(),
+            'last_login_ip' => $request->ip(),
+        ])->save();
 
         return redirect()->intended(route('admin.dashboard'))
             ->with('status', '登录成功，欢迎回来，'.$request->user()->name.'。');
